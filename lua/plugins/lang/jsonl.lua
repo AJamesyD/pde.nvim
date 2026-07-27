@@ -1,25 +1,22 @@
+vim.filetype.add({ extension = { jsonl = "jsonl" } })
+
+vim.api.nvim_create_autocmd("User", {
+  pattern = "TSUpdate",
+  callback = function()
+    require("nvim-treesitter.parsers").jsonl = {
+      install_info = {
+        url = "https://github.com/AJamesyD/tree-sitter-jsonl",
+        branch = "mainline", -- NOTE: repo uses "mainline", not "main"
+        queries = "queries/jsonl",
+      },
+    }
+  end,
+})
+
 return {
   {
-    "AJamesyD/tree-sitter-jsonl",
-    build = function(plugin)
-      local parser_dir = vim.fn.stdpath("data") .. "/site/parser"
-      vim.fn.mkdir(parser_dir, "p")
-      local result = vim
-        .system({ "tree-sitter", "build", "-o", parser_dir .. "/jsonl.so" }, { cwd = plugin.dir })
-        :wait()
-      if result.code ~= 0 then
-        error(result.stderr)
-      end
-    end,
-    init = function()
-      vim.filetype.add({ extension = { jsonl = "jsonl" } })
-      vim.api.nvim_create_autocmd("FileType", {
-        pattern = "jsonl",
-        callback = function(ev)
-          vim.treesitter.start(ev.buf, "jsonl")
-        end,
-      })
-    end,
+    "nvim-treesitter/nvim-treesitter",
+    opts = { ensure_installed = { "jsonl" } },
   },
   {
     "Wansmer/treesj",

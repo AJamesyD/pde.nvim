@@ -7,7 +7,6 @@ vim.filetype.add({
 
 vim.api.nvim_create_autocmd("User", {
   pattern = "TSUpdate",
-  once = true,
   callback = function()
     require("nvim-treesitter.parsers").ghactions = {
       install_info = {
@@ -19,7 +18,10 @@ vim.api.nvim_create_autocmd("User", {
 })
 
 return {
-  -- Reconfigure LazyVim defaults
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = { ensure_installed = { "ghactions" } },
+  },
   {
     "mfussenegger/nvim-lint",
     opts = { linters_by_ft = { ghaction = { "actionlint" } } },
